@@ -2,30 +2,24 @@ Console.WriteLine("Введите марку автомобиля или done д
 Console.WriteLine("Доступные марки: Tesla, BMW, Lada, Kia, Audi");
 Console.WriteLine();
 
-while (true)
-{
+while (true) {
     Console.Write("Марка: ");
     string? input = Console.ReadLine();
 
-    if (input == null || input.ToLower() == "done")
-    {
+    if (input == null || input.ToLower() == "done") {
         Console.WriteLine("До свидания!");
         break;
     }
 
-    if (string.IsNullOrWhiteSpace(input))
-    {
+    if (string.IsNullOrWhiteSpace(input)) {
         continue;
     }
 
     CarType type;
-    if (Enum.TryParse(input, true, out type))
-    {
+    if (Enum.TryParse(input, true, out type)) {
         ICar car = CarFactory.CreateCar(type);
         Console.WriteLine("Программа: «" + car.GetDescription() + "»");
-    }
-    else
-    {
+    } else {
         Console.WriteLine("Неизвестная марка: " + input);
     }
 
