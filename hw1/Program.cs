@@ -4,7 +4,13 @@ Console.WriteLine();
 
 while (true) {
     Console.Write("Введите первое число: ");
-    string input1 = Console.ReadLine();
+    string? input1 = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(input1)) {
+        Console.WriteLine("Ошибка: неверная команда");
+        Console.WriteLine();
+        continue;
+    }
 
     if (input1 == "q") {
         Console.WriteLine("До свидания");
@@ -12,13 +18,19 @@ while (true) {
     }
 
     if (!double.TryParse(input1, out double num1)) {
-        Console.WriteLine("Ошибка: введите число");
+        Console.WriteLine("Ошибка: неверная команда");
         Console.WriteLine();
         continue;
     }
 
     Console.Write("Введите второе число: ");
-    string input2 = Console.ReadLine();
+    string? input2 = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(input2)) {
+        Console.WriteLine("Ошибка: неверная команда");
+        Console.WriteLine();
+        continue;
+    }
 
     if (input2 == "q") {
         Console.WriteLine("Пока");
@@ -26,13 +38,19 @@ while (true) {
     }
 
     if (!double.TryParse(input2, out double num2)) {
-        Console.WriteLine("Ошибка: введите число");
+        Console.WriteLine("Ошибка: неверная команда");
         Console.WriteLine();
         continue;
     }
 
     Console.Write("Выберите операцию из доступных (+, -, *, /): ");
-    string operation = Console.ReadLine();
+    string? operation = Console.ReadLine();
+
+    if (string.IsNullOrWhiteSpace(operation)) {
+        Console.WriteLine("Ошибка: введите операцию");
+        Console.WriteLine();
+        continue;
+    }
 
     if (operation == "q") {
         Console.WriteLine("Au revoir!");
